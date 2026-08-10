@@ -8,28 +8,21 @@ on:
 
 jobs:
   publish:
-    runs-on: ubuntu-latest-large
+    runs-on: ubuntu-latest
     permissions:
       contents: read
       id-token: write
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         with:
           fetch-depth: 0
       
-      - name: Get latest tag
-        id: get_tag
-        run: |
-          git fetch --tags
-          LATEST_TAG=$(git describe --tags $(git rev-list --tags --max-count=1))
-          echo "tag=$LATEST_TAG" >> $GITHUB_OUTPUT
-          git checkout $LATEST_TAG
-      
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
           node-version: '24.x'
           registry-url: 'https://registry.npmjs.org'
+          package-manager-cache: false
       
       - name: Update npm
         run: npm install -g npm@latest
@@ -41,9 +34,6 @@ jobs:
         with:
           bun-version: '1.3.2'
 
-      - name: Collect Workflow Telemetry
-        uses: catchpoint/workflow-telemetry-action@v2.0.0
-      
       - name: Test package
         run: bun test
       

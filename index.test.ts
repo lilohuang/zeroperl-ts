@@ -13,6 +13,27 @@ function expectFailure(result: { success: boolean; error?: string; exitCode: num
 	}
 }
 
+describe("Bundled modules", () => {
+	it("includes ExifTool 13.59", async () => {
+		let output = "";
+		const perl = await ZeroPerl.create({
+			stdout: (data) => {
+				output +=
+					typeof data === "string" ? data : new TextDecoder().decode(data);
+			},
+		});
+
+		const result = await perl.eval(
+			'use Image::ExifTool; print $Image::ExifTool::VERSION;',
+		);
+		expectSuccess(result);
+		perl.flush();
+
+		expect(output).toBe("13.59");
+		perl.dispose();
+	});
+});
+
 describe("Basic Operations", () => {
 	it("should create and dispose ZeroPerl instance", async () => {
 		const perl = await ZeroPerl.create();
