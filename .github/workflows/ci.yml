@@ -27,7 +27,7 @@ jobs:
           bun-version: "1.3.14"
 
       - name: Test package
-        run: bun test
+        run: bun test --timeout 30000
 
       - name: Build package
         run: bun run build

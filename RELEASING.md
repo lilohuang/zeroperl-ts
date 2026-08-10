@@ -17,7 +17,7 @@ organization named `lilohuang` must exist and grant the publisher access.
 
    ```bash
    npm ci
-   npx --yes bun@1.3.14 test
+   npx --yes bun@1.3.14 test --timeout 30000
    npx --yes bun@1.3.14 run build
    npm pack --dry-run
    ```

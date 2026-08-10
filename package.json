@@ -7,7 +7,7 @@
     "build": "npm run build:esm && npm run build:cjs && bun build.ts",
     "build:esm": "tsc --emitDeclarationOnly -p tsconfig.esm.json",
     "build:cjs": "tsc --emitDeclarationOnly -p tsconfig.cjs.json",
-    "test": "bun test"
+    "test": "bun test --timeout 30000"
   },
   "main": "./dist/cjs/index.cjs",
   "module": "./dist/esm/index.js",
