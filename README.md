@@ -2,7 +2,7 @@
 
 Perl 5 compiled to WebAssembly. Run Perl scripts in the browser or other JavaScript environments without installing Perl.
 
-Maintained fork of [`@6over3/zeroperl-ts`](https://github.com/6over3/zeroperl-ts), built on [lilohuang/zeroperl](https://github.com/lilohuang/zeroperl). The bundled runtime includes ExifTool 13.59.
+Maintained fork of [`@6over3/zeroperl-ts`](https://github.com/6over3/zeroperl-ts), built on [lilohuang/zeroperl](https://github.com/lilohuang/zeroperl). The bundled runtime includes ExifTool 13.65.
 
 ## Features
 

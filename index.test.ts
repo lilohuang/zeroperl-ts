@@ -14,7 +14,7 @@ function expectFailure(result: { success: boolean; error?: string; exitCode: num
 }
 
 describe("Bundled modules", () => {
-	it("includes ExifTool 13.59", async () => {
+	it("includes ExifTool 13.65", async () => {
 		let output = "";
 		const perl = await ZeroPerl.create({
 			stdout: (data) => {
@@ -29,7 +29,7 @@ describe("Bundled modules", () => {
 		expectSuccess(result);
 		perl.flush();
 
-		expect(output).toBe("13.59");
+		expect(output).toBe("13.65");
 		perl.dispose();
 	});
 });
