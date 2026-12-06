@@ -1,8 +1,8 @@
 {
   "name": "@lilohuang/zeroperl-ts",
-  "version": "1.0.11",
+  "version": "1.0.12",
   "description": "Perl 5 interpreter powered by WebAssembly for JavaScript runtimes",
-  "exiftoolVersion": "13.59",
+  "exiftoolVersion": "13.65",
   "scripts": {
     "build": "npm run build:esm && npm run build:cjs && bun build.ts",
     "build:esm": "tsc --emitDeclarationOnly -p tsconfig.esm.json",
